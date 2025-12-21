@@ -1,0 +1,14 @@
+{
+    "@@locale": "tr",
+    "loginTitle": "Giriş Yap",
+    "emailLabel": "E-posta",
+    "usernameLabel": "Kullanıcı Adı",
+    "passwordLabel": "Şifre",
+    "loginButton": "Giriş Yap",
+    "registerButton": "Kayıt Ol",
+    "dontHaveAccount": "Hesabınız yok mu?",
+    "welcomeMessage": "Book Mobile'a Hoşgeldiniz",
+    "usernameRequired": "Lütfen kullanıcı adı giriniz",
+    "passwordRequired": "Lütfen şifre giriniz",
+    "passwordLengthError": "Şifre en az 6 karakter olmalı"
+}

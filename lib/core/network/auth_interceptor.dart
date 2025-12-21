@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:book_mobile/core/router/app_router.dart';
 
 class AuthInterceptor extends Interceptor {
   final FlutterSecureStorage _storage;

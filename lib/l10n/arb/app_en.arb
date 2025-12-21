@@ -1,0 +1,14 @@
+{
+    "@@locale": "en",
+    "loginTitle": "Login",
+    "emailLabel": "Email",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "loginButton": "Login",
+    "registerButton": "Register",
+    "dontHaveAccount": "Don't have an account?",
+    "welcomeMessage": "Welcome to Book Mobile",
+    "usernameRequired": "Please enter username",
+    "passwordRequired": "Please enter password",
+    "passwordLengthError": "Password must be at least 6 characters"
+}

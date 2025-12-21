@@ -2,6 +2,7 @@ import 'package:book_mobile/features/auth/presentation/providers/auth_provider.d
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:book_mobile/l10n/generated/app_localizations.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -89,7 +90,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Hoş Geldiniz',
+                  AppLocalizations.of(context)!.welcomeMessage,
                   style: TextStyle(
                     fontSize: 16,
                     color: Colors.white.withOpacity(0.8),
@@ -116,10 +117,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Text(
-                          'Giriş Yap',
+                        Text(
+                          AppLocalizations.of(context)!.loginTitle,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFF1A237E),
@@ -129,7 +130,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         TextFormField(
                           controller: _usernameController,
                           decoration: InputDecoration(
-                            labelText: 'Kullanıcı Adı',
+                            labelText: AppLocalizations.of(
+                              context,
+                            )!.usernameLabel,
                             prefixIcon: const Icon(Icons.person_outline),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -145,7 +148,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Lütfen kullanıcı adı giriniz';
+                              return AppLocalizations.of(
+                                context,
+                              )!.usernameRequired;
                             }
                             return null;
                           },
@@ -155,7 +160,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           controller: _passwordController,
                           obscureText: true,
                           decoration: InputDecoration(
-                            labelText: 'Şifre',
+                            labelText: AppLocalizations.of(
+                              context,
+                            )!.passwordLabel,
                             prefixIcon: const Icon(Icons.lock_outline),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -171,10 +178,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Lütfen şifre giriniz';
+                              return AppLocalizations.of(
+                                context,
+                              )!.passwordRequired;
                             }
                             if (value.length < 6) {
-                              return 'Şifre en az 6 karakter olmalı';
+                              return AppLocalizations.of(
+                                context,
+                              )!.passwordLengthError;
                             }
                             return null;
                           },
@@ -194,9 +205,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                               elevation: 2,
                             ),
-                            child: const Text(
-                              'GİRİŞ YAP',
-                              style: TextStyle(
+                            child: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.loginButton.toUpperCase(),
+                              style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 1,
@@ -208,14 +221,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'Hesabın yok mu?',
+                              AppLocalizations.of(context)!.dontHaveAccount,
                               style: TextStyle(color: Colors.grey[600]),
                             ),
                             TextButton(
                               onPressed: () => context.go('/register'),
-                              child: const Text(
-                                'Kayıt Ol',
-                                style: TextStyle(
+                              child: Text(
+                                AppLocalizations.of(context)!.registerButton,
+                                style: const TextStyle(
                                   color: Color(0xFF1A237E),
                                   fontWeight: FontWeight.bold,
                                 ),

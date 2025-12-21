@@ -3,7 +3,6 @@ import 'package:book_mobile/features/auth/presentation/providers/auth_provider.d
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class BookListScreen extends ConsumerStatefulWidget {
   const BookListScreen({super.key});
@@ -21,8 +20,7 @@ class _BookListScreenState extends ConsumerState<BookListScreen> {
   }
 
   void _logout() async {
-    const storage = FlutterSecureStorage();
-    await storage.delete(key: 'auth_token');
+    await ref.read(authProvider.notifier).logout();
     if (mounted) context.go('/login');
   }
 
